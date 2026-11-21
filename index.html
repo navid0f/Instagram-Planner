@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Planner-Azar05</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .week-block { break-inside: avoid; border: 1px solid #cbd5e1 !important; margin-bottom: 1.5rem !important; }
+            .shadow-sm, .shadow-md { box-shadow: none !important; }
+            .note-container { display: block !important; }
+        }
+        input[type="checkbox"] {
+            accent-color: #059669;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-3 md:p-6 max-w-7xl mx-auto">
+
+    <!-- Top Header -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 mb-5 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Instagram Planner-Azar05 • اتاق کار اشتراکی نوید و امیرحسین</span>
+            </div>
+            <h1 class="text-xl md:text-2xl font-black text-slate-900">
+                برنامه محتوایی ۲۴ ریلز: <span class="text-emerald-700">اکسیرساز (۱۲)</span> & <span class="text-amber-600">شیدنت‌شاپ (۱۲)</span>
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">
+                تقویم واقعی آذر: ۱ آذر (یکشنبه) تا ۳۰ آذر (دوشنبه - شب یلدا) • مجهز به ثبت یادداشت‌ها و اعلان‌های کارگاهی
+            </p>
+        </div>
+        
+        <div class="flex items-center gap-2 no-print">
+            <button onclick="resetChecks()" class="px-3 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                ریست تیک‌ها
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                چاپ نسخه دیواری
+            </button>
+        </div>
+    </header>
+
+    <!-- Progress Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-emerald-800">پیشرفت انتشار اکسیرساز (exirsaz)</span>
+                <span id="exirCount" class="text-emerald-700">۰ از ۱۲ ریلز منتشر شد</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div id="exirBar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-amber-800">پیشرفت انتشار شیدنت‌شاپ (shadenetshop)</span>
+                <span id="shadeCount" class="text-amber-700">۰ از ۱۲ ریلز منتشر شد</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div id="shadeBar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CALENDAR CONTAINER -->
+    <div class="space-y-5">
+
+        <!-- ==================== WEEK 1 ==================== -->
+        <section class="week-block bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-2.5 py-0.5 rounded-md">هفته اول (۱ تا ۶ آذر)</span>
+                    <span class="text-xs text-slate-500 font-medium">یکشنبه ۱ آذر تا جمعه ۶ آذر • شروع روان و پی‌ریزی ریتم</span>
+                </div>
+                <span class="text-[11px] font-bold text-slate-400">۴ ریلز (۲ اکسیر + ۲ شید)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <!-- EXIRSAZ W1 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span> پیج اکسیرساز شمال
+                    </div>
+
+                    <!-- E1 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱. «مردانی از جنس پلیمر و آفتاب» (روز جهانی مرد)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">دوشنبه ۲ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">تجلیل سینمایی از دست‌های زحمتکش تکنسین‌های خط تولید کارل‌مایر.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e1_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e1_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e1_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e1_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e1_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e1')" id="btn_note_e1" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e1" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e1" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E2 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۲. «تخفیف نمی‌دهیم؛ تعهد می‌دهیم!» (بلک‌فرایدی)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">پنجشنبه ۵ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">پرستیژ غول صنعتی؛ تأکید بر کیفیت گرانول و ۵ سال گارانتی کتبی تعویض.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e2_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e2_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e2_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e2_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e2_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e2')" id="btn_note_e2" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e2" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e2" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHADENETSHOP W1 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> پیج شیدنت‌شاپ
+                    </div>
+
+                    <!-- S1 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱. «تراکم بالاتر همیشه بهتره؟!» (کلیپ ۱)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">یکشنبه ۱ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">اصلاح باور غلط خریداران؛ تفاوت توری ۹۰٪ پارکینگ با شید گلخانه‌ای ۵۰٪.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s1_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s1_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s1_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s1_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s1_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s1')" id="btn_note_s1" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s1" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s1" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S2 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۲. «پرنده‌ها مهمون باغاتن یا شریک مالت؟!» (کلیپ ۲)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">چهارشنبه ۴ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">توری ضدپرنده باغی؛ محافظت محصول بدون آزار پرندگان و حفظ تناژ میوه.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s2_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s2_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s2_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s2_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s2_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s2')" id="btn_note_s2" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s2" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s2" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WEEK 2 ==================== -->
+        <section class="week-block bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold px-2.5 py-0.5 rounded-md">هفته دوم (۷ تا ۱۳ آذر)</span>
+                    <span class="text-xs text-slate-500 font-medium">شنبه ۷ آذر تا جمعه ۱۳ آذر • اصالت کارخانه و نیازهای فصلی</span>
+                </div>
+                <span class="text-[11px] font-bold text-slate-400">۶ ریلز (۳ اکسیر + ۳ شید)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <!-- EXIRSAZ W2 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span> پیج اکسیرساز شمال
+                    </div>
+
+                    <!-- E3 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۳. «سمفونی کارل‌مایر» (Industrial Cinema / ASMR)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">دوشنبه ۹ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">صدای خالص و هنری سوزن‌های غول آلمانی؛ پرستیژ صنعتی بدون کلام اضافه.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e3_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e3_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e3_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e3_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e3_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e3')" id="btn_note_e3" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e3" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e3" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E4 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۴. «آزمون نیوتن؛ تست کشش در آزمایشگاه»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">چهارشنبه ۱۱ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">تست مقاومت طوفان و کشش الیاف زیر دستگاه تست کشش آزمایشگاه کنترل کیفی.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e4_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e4_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e4_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e4_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e4_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e4')" id="btn_note_e4" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e4" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e4" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E5 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۵. «داستان یک ربع قرن؛ از ۱۳۸۱ تا صادرات»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">جمعه ۱۳ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">روایت تاریخی پرستیژ کارخانه و مسیر تبدیل شدن به قطب تولید شمال کشور.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e5_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e5_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e5_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e5_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e5_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e5')" id="btn_note_e5" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e5" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e5" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHADENETSHOP W2 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> پیج شیدنت‌شاپ
+                    </div>
+
+                    <!-- S3 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۳. «ماشینت تو حیاط مثل کوره داغ میشه؟!»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">یکشنبه ۸ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">سایبان خودرو و پارکینگ حیاط و ویلا با توری ۸۰٪ و نصب آسان با قلاب.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s3_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s3_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s3_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s3_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s3_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s3')" id="btn_note_s3" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s3" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s3" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S4 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۴. «این کیسه‌ها فقط یه توری ساده نیستن!» (کلیپ ۳)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">سه‌شنبه ۱۰ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">کیسه راشل ۱۰ کیلویی پرتقال و سیب‌زمینی؛ استحکام بالا و تنفس ۳۶۰ درجه بار.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s4_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s4_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s4_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s4_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s4_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s4')" id="btn_note_s4" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s4" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s4" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S5 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۵. «آقا به خدا این گاو گناه داره!» (کلیپ ۴)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">پنجشنبه ۱۲ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">سایبان اصطبل و دامداری؛ کاهش استرس گرمایی و افزایش شیردهی و وزن‌گیری دام.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s5_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s5_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s5_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s5_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s5_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s5')" id="btn_note_s5" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s5" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s5" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WEEK 3 ==================== -->
+        <section class="week-block bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="bg-purple-50 text-purple-800 border border-purple-200 text-xs font-extrabold px-2.5 py-0.5 rounded-md">هفته سوم (۱۴ تا ۲۰ آذر)</span>
+                    <span class="text-xs text-slate-500 font-medium">شنبه ۱۴ آذر تا جمعه ۲۰ آذر • امواج ترند اجتماعی و مهندسی</span>
+                </div>
+                <span class="text-[11px] font-bold text-slate-400">۶ ریلز (۳ اکسیر + ۳ شید)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <!-- EXIRSAZ W3 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span> پیج اکسیرساز شمال
+                    </div>
+
+                    <!-- E6 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۶. «سایه ما، مرهم خاک تشنه ایران»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">یکشنبه ۱۵ آذر (روز خاک)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">پیام محیط‌زیستی و افتخار ملی؛ کاهش ۳۰٪ تبخیر آب و محافظت از خاک کشاورزی.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e6_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e6_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e6_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e6_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e6_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e6')" id="btn_note_e6" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e6" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e6" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E7 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۷. «مغزهای متفکر اکسیرساز» (نخبگان R&D)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">دوشنبه ۱۶ آذر (روز دانشجو)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">دیدار با جوانان نخبه دانشگاهی در آزمایشگاه پلیمر و مهندسی طراحی بافت.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e7_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e7_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e7_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e7_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e7_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e7')" id="btn_note_e7" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e7" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e7" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E8 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۸. «رنگ‌ها در کشاورزی تصادفی نیستند!»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">پنجشنبه ۱۹ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">معماری نوری شید سبز، سفید و مشکی؛ اثر طیف نوری بر فتوسنتز و باروری گیاه.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e8_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e8_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e8_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e8_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e8_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e8')" id="btn_note_e8" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e8" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e8" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHADENETSHOP W3 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> پیج شیدنت‌شاپ
+                    </div>
+
+                    <!-- S6 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۶. «تگرگ حاصل زحمتتو می‌سوزونه» (کلیپ ۵)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">سه‌شنبه ۱۷ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">توری ضدتگرگ فصلی باغات؛ محافظت از محصول قبل از خسارت اولین بارش زمستانی.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s6_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s6_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s6_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s6_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s6_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s6')" id="btn_note_s6" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s6" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s6" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S7 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۷. «این توری ممکنه جون یه نفر رو نجات بده!» (کلیپ ۶)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">چهارشنبه ۱۸ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">توری ایمنی داربست ساختمان؛ جلوگیری از سقوط مصالح و خطر جانی کارگران.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s7_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s7_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s7_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s7_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s7_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s7')" id="btn_note_s7" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s7" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s7" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S8 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۸. «فکر کردی توری فقط برای کشاورزیه؟! شیلات» (کلیپ ۷)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">جمعه ۲۰ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">توری استخر پرورش ماهی؛ خنک‌سازی آب، کنترل جلبک و افزایش اکسیژن محلول.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s8_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s8_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s8_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s8_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s8_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s8')" id="btn_note_s8" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s8" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s8" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WEEK 4 ==================== -->
+        <section class="week-block bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-extrabold px-2.5 py-0.5 rounded-md">هفته چهارم (۲۱ تا ۲۷ آذر)</span>
+                    <span class="text-xs text-slate-500 font-medium">شنبه ۲۱ آذر تا جمعه ۲۷ آذر • توسعه ناوگان، مشتریان کلان و مقاومت UV</span>
+                </div>
+                <span class="text-[11px] font-bold text-slate-400">۴ ریلز (۲ اکسیر + ۲ شید)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <!-- EXIRSAZ W4 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span> پیج اکسیرساز شمال
+                    </div>
+
+                    <!-- E9 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۹. «حس امنیت زیر چتر سبز» (داستان مشتری کلان)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">سه‌شنبه ۲۴ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">داستان واقعی رضایت گلخانه‌دار ۵ هکتاری صیفی‌جات از محافظت بوته‌ها با اکسیرساز.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e9_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e9_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e9_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e9_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e9_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e9')" id="btn_note_e9" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e9" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e9" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E10 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱۰. «سفیران اکسیرساز در جاده‌های ایران»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">پنجشنبه ۲۶ آذر (روز حمل و نقل)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">بارگیری تریلی‌ها در سپیده‌دم و ادای احترام به رانندگان زحمتکش ترانزیت سراسری.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e10_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e10_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e10_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e10_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e10_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e10')" id="btn_note_e10" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e10" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e10" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHADENETSHOP W4 -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> پیج شیدنت‌شاپ
+                    </div>
+
+                    <!-- S9 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۹. «روف‌گاردن و بالکن دنج بدون دید همسایه»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">دوشنبه ۲۳ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">سایبان بالکن و ایجاد حریم خصوصی تراس با نصب سریع ۵ دقیقه‌ای با بست کمربندی.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s9_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s9_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s9_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s9_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s9_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s9')" id="btn_note_s9" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s9" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s9" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S10 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱۰. «چرا بعضی توری‌ها بعد مدتی پودر میشن؟» (کلیپ ۸)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">چهارشنبه ۲۵ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">افشای راز استابلایزر آنتی‌یووی (UV) و ۵ تا ۷ سال ضمانت تعویض معتبر شیدنت‌شاپ.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s10_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s10_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s10_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s10_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s10_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s10')" id="btn_note_s10" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s10" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s10" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FINAL DAYS (YALDA WAVE) ==================== -->
+        <section class="week-block bg-white border border-rose-200 rounded-2xl p-4 shadow-sm bg-gradient-to-b from-rose-50/20 to-white">
+            <div class="flex justify-between items-center pb-2.5 mb-3 border-b border-rose-100">
+                <div class="flex items-center gap-2">
+                    <span class="bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold px-2.5 py-0.5 rounded-md">روزهای پایانی ماه (۲۸ تا ۳۰ آذر)</span>
+                    <span class="text-xs text-rose-700 font-medium">شنبه ۲۸ آذر تا دوشنبه ۳۰ آذر • روزهای طلایی و موج احساسی شب یلدا</span>
+                </div>
+                <span class="text-[11px] font-bold text-rose-700">۴ ریلز (۲ اکسیر + ۲ شید)</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <!-- EXIRSAZ FINAL -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span> پیج اکسیرساز شمال
+                    </div>
+
+                    <!-- E11 -->
+                    <div class="p-3 bg-slate-50/80 rounded-xl border border-slate-200/90">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱۱. «چشم‌انداز مدیران؛ ما آینده را چطور می‌بافیم؟»</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">یکشنبه ۲۹ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">برش‌های کوتاه مدیریتی و پرستیژ هیئت‌مدیره در تبیین توسعه خطوط صادراتی آینده.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200/70 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e11_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e11_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e11_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e11_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-emerald-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e11_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e11')" id="btn_note_e11" class="text-[10px] font-semibold text-slate-500 hover:text-emerald-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e11" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-slate-200">
+                            <textarea id="note_e11" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- E12 (YALDA BOMB) -->
+                    <div class="p-3 bg-rose-50/50 rounded-xl border border-rose-300">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-rose-950">۱۲. «طولانی‌ترین شب، کنار بزرگ‌ترین خانواده» (ویژه یلدا)</h3>
+                            <span class="text-[10px] font-bold text-rose-700 bg-white px-1.5 py-0.5 rounded border border-rose-200">دوشنبه ۳۰ آذر (شب یلدا)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 mb-2">سفره یلدای صمیمی پرسنل در سالن کارخانه؛ لبخند و تبریک گرم تیمی به مردم ایران.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-rose-200 text-[11px] text-slate-700 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e12_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e12_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e12_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="e12_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-rose-700"><input type="checkbox" onchange="saveCheck(this, 'exir')" id="e12_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_e12')" id="btn_note_e12" class="text-[10px] font-semibold text-slate-500 hover:text-rose-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_e12" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-rose-200">
+                            <textarea id="note_e12" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (لوکیشن، نیازها، نکات ضبط و ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-rose-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHADENETSHOP FINAL -->
+                <div class="space-y-2.5">
+                    <div class="text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> پیج شیدنت‌شاپ
+                    </div>
+
+                    <!-- S11 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱۱. «چرا از واسطه می‌خری وقتی تولیدکننده هست؟» (کلیپ ۹)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">شنبه ۲۸ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">خرید مستقیم با کف قیمت، تنوع ۶ رنگ و عرض‌های مختلف از ۲ تا ۱۲ متر.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s11_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s11_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s11_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s11_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s11_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s11')" id="btn_note_s11" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s11" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s11" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- S12 -->
+                    <div class="p-3 bg-amber-50/30 rounded-xl border border-amber-200/70">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-xs font-bold text-slate-900">۱۲. «یه محصول، چندتا کاربرد؟!» (کلیپ ۱۰)</h3>
+                            <span class="text-[10px] font-semibold text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200">یکشنبه ۲۹ آذر</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mb-2">جمع‌بندی جامع سبد شیدنت‌شاپ؛ از دامداری و استخر تا کشاورزی و بسته‌بندی راشل.</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-amber-200/60 text-[11px] text-slate-600 flex-wrap gap-2">
+                            <div class="flex items-center gap-3">
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s12_0"> سناریو</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s12_1"> ضبط</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s12_2"> ادیت</label>
+                                <label class="flex items-center gap-1"><input type="checkbox" onchange="saveCheck(this)" id="s12_3"> تأیید</label>
+                                <label class="flex items-center gap-1 font-bold text-amber-700"><input type="checkbox" onchange="saveCheck(this, 'shade')" id="s12_4"> انتشار</label>
+                            </div>
+                            <button onclick="toggleNote('note_box_s12')" id="btn_note_s12" class="text-[10px] font-semibold text-slate-500 hover:text-amber-700 bg-white hover:bg-slate-100 px-2 py-0.5 rounded border border-slate-200 transition flex items-center gap-1">
+                                💬 توضیحات امیرحسین
+                            </button>
+                        </div>
+                        <div id="note_box_s12" class="note-container hidden mt-2.5 pt-2 border-t border-dashed border-amber-200">
+                            <textarea id="note_s12" oninput="saveNote(this)" rows="2" placeholder="توضیحات امیرحسین (نمونه محصول، سوالات دایرکت، نکات ادیت)..." class="w-full text-xs p-2 rounded-lg bg-white border border-slate-200 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GLOBAL NOTICEBOARD (امیرحسین و نوید) ==================== -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 shadow-sm">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">📌</span>
+                    <h2 class="text-sm font-bold text-slate-900">تابلوی اعلان‌ها، نوتیف‌ها و یادداشت‌های کارگاهی (نوید و امیرحسین)</h2>
+                </div>
+                <span class="text-[11px] text-slate-400">ذخیره خودکار با هر تایپ کلمه</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-2 leading-relaxed">
+                امیرحسین عزیز، در این بخش می‌توانی هرگونه اطلاعیه، چالش‌های تجهیزات، هماهنگی‌های لازم با انبار یا سوله، گزارش وضعیت هفتگی و ایده‌های ناگهانی خودت را در چند پاراگراف بنویسی تا در جلسات هفتگی و مانیتورینگ آنلاین با نوید در میان گذاشته شود.
+            </p>
+            <textarea id="global_noticeboard" oninput="saveGlobalNote(this)" rows="4" placeholder="مثال: باتری دوربین شماره ۲ نیاز به شارژر جدید دارد / برای ضبط پلان‌های روز خاک با مسئول سوله ۲ هماهنگ شد / در دایرکت‌ها بیشترین تقاضا برای شید ۸۰ درصد بود..." class="w-full text-xs p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition leading-relaxed"></textarea>
+        </section>
+
+    </div>
+
+    <!-- Script for Live Checkboxes, Notes & LocalStorage -->
+    <script>
+        function updateProgress() {
+            let exirPublished = 0;
+            let shadePublished = 0;
+            
+            for (let i = 1; i <= 12; i++) {
+                if (document.getElementById(`e${i}_4`) && document.getElementById(`e${i}_4`).checked) exirPublished++;
+                if (document.getElementById(`s${i}_4`) && document.getElementById(`s${i}_4`).checked) shadePublished++;
+            }
+
+            document.getElementById('exirCount').innerText = `${exirPublished} از ۱۲ ریلز منتشر شد`;
+            document.getElementById('exirBar').style.width = `${(exirPublished / 12) * 100}%`;
+
+            document.getElementById('shadeCount').innerText = `${shadePublished} از ۱۲ ریلز منتشر شد`;
+            document.getElementById('shadeBar').style.width = `${(shadePublished / 12) * 100}%`;
+        }
+
+        function saveCheck(el) {
+            localStorage.setItem(el.id, el.checked ? 'true' : 'false');
+            updateProgress();
+        }
+
+        function toggleNote(boxId) {
+            const box = document.getElementById(boxId);
+            if (box) {
+                box.classList.toggle('hidden');
+            }
+        }
+
+        function saveNote(el) {
+            localStorage.setItem(el.id, el.value);
+            updateNoteButtonBadge(el.id, el.value);
+        }
+
+        function saveGlobalNote(el) {
+            localStorage.setItem('global_noticeboard_val', el.value);
+        }
+
+        function updateNoteButtonBadge(textareaId, value) {
+            const btnId = 'btn_' + textareaId;
+            const btn = document.getElementById(btnId);
+            if (btn) {
+                if (value && value.trim().length > 0) {
+                    btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                    btn.innerHTML = '📝 توضیحات (دارد)';
+                } else {
+                    btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                    btn.innerHTML = '💬 توضیحات امیرحسین';
+                }
+            }
+        }
+
+        function loadAll() {
+            // Load Checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                const val = localStorage.getItem(cb.id);
+                if (val === 'true') cb.checked = true;
+            });
+            updateProgress();
+
+            // Load Individual Notes
+            document.querySelectorAll('textarea').forEach(ta => {
+                if (ta.id === 'global_noticeboard') {
+                    const gVal = localStorage.getItem('global_noticeboard_val');
+                    if (gVal) ta.value = gVal;
+                } else {
+                    const val = localStorage.getItem(ta.id);
+                    if (val) {
+                        ta.value = val;
+                        updateNoteButtonBadge(ta.id, val);
+                        // If there is a note, keep it visible or easily accessible
+                        const boxId = 'note_box_' + ta.id.replace('note_', '');
+                        const box = document.getElementById(boxId);
+                        if (box && val.trim().length > 0) {
+                            box.classList.remove('hidden');
+                        }
+                    }
+                }
+            });
+        }
+
+        function resetChecks() {
+            if (confirm('آیا از ریست کردن تیک‌ها و یادداشت‌های این ماه مطمئن هستید؟')) {
+                localStorage.clear();
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+                document.querySelectorAll('.note-container').forEach(nc => nc.classList.add('hidden'));
+                updateProgress();
+            }
+        }
+
+        window.onload = loadAll;
+    </script>
+</body>
+</html>
