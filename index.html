@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instagram Planner-Azar05</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         body {
@@ -38,11 +39,17 @@
                 برنامه محتوایی ۲۴ ریلز: <span class="text-emerald-700">اکسیرساز (۱۲)</span> & <span class="text-amber-600">شیدنت‌شاپ (۱۲)</span>
             </h1>
             <p class="text-xs text-slate-500 mt-1">
-                تقویم واقعی آذر: ۱ آذر (یکشنبه) تا ۳۰ آذر (دوشنبه - شب یلدا) • مجهز به ثبت یادداشت‌ها و اعلان‌های کارگاهی
+                تقویم واقعی آذر: ۱ آذر (یکشنبه) تا ۳۰ آذر (دوشنبه - شب یلدا) • همگام‌سازی ابری بلادرنگ با دیتابیس Supabase
             </p>
         </div>
         
-        <div class="flex items-center gap-2 no-print">
+        <div class="flex items-center gap-2.5 no-print flex-wrap">
+            <!-- Realtime Cloud Sync Status Badge -->
+            <div id="syncBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-xs font-semibold transition-all">
+                <span id="syncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="syncText">در حال اتصال به سرور ابری...</span>
+            </div>
+
             <button onclick="resetChecks()" class="px-3 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
                 ریست تیک‌ها
             </button>
@@ -790,14 +797,14 @@
             </div>
         </section>
 
-        <!-- ==================== GLOBAL NOTICEBOARD (امیرحسین و نوید) ==================== -->
+        <!-- ==================== GLOBAL NOTICEBOARD ==================== -->
         <section class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 shadow-sm">
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2">
                     <span class="text-base">📌</span>
                     <h2 class="text-sm font-bold text-slate-900">تابلوی اعلان‌ها، نوتیف‌ها و یادداشت‌های کارگاهی (نوید و امیرحسین)</h2>
                 </div>
-                <span class="text-[11px] text-slate-400">ذخیره خودکار با هر تایپ کلمه</span>
+                <span class="text-[11px] text-slate-400">ذخیره خودکار ابری بلادرنگ</span>
             </div>
             <p class="text-xs text-slate-500 mb-2 leading-relaxed">
                 امیرحسین عزیز، در این بخش می‌توانی هرگونه اطلاعیه، چالش‌های تجهیزات، هماهنگی‌های لازم با انبار یا سوله، گزارش وضعیت هفتگی و ایده‌های ناگهانی خودت را در چند پاراگراف بنویسی تا در جلسات هفتگی و مانیتورینگ آنلاین با نوید در میان گذاشته شود.
@@ -807,8 +814,45 @@
 
     </div>
 
-    <!-- Script for Live Checkboxes, Notes & LocalStorage -->
+    <!-- Script for Live Checkboxes, Notes & Supabase Realtime Sync -->
     <script>
+        const SUPABASE_URL = "https://xzknywqzykdlfmvwnihe.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_kV6tcEaHDNR9kvlc7_YiJg_155b2oQ8";
+        let supabaseClient = null;
+
+        try {
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            }
+        } catch (err) {
+            console.error("Supabase init error:", err);
+        }
+
+        function setSyncStatus(text, type = "idle") {
+            const badge = document.getElementById("syncBadge");
+            const dot = document.getElementById("syncDot");
+            const label = document.getElementById("syncText");
+            if (!badge || !dot || !label) return;
+
+            label.innerText = text;
+            dot.className = "w-2 h-2 rounded-full";
+            badge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all";
+
+            if (type === "live") {
+                dot.classList.add("bg-emerald-500", "animate-pulse");
+                badge.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+            } else if (type === "syncing") {
+                dot.classList.add("bg-amber-500");
+                badge.classList.add("bg-amber-50", "border-amber-200", "text-amber-800");
+            } else if (type === "error") {
+                dot.classList.add("bg-rose-500");
+                badge.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+            } else {
+                dot.classList.add("bg-slate-400");
+                badge.classList.add("bg-slate-100", "border-slate-200", "text-slate-600");
+            }
+        }
+
         function updateProgress() {
             let exirPublished = 0;
             let shadePublished = 0;
@@ -825,8 +869,59 @@
             document.getElementById('shadeBar').style.width = `${(shadePublished / 12) * 100}%`;
         }
 
+        function applyItemState(key, value) {
+            // Checkbox?
+            const cb = document.getElementById(key);
+            if (cb && cb.type === "checkbox") {
+                cb.checked = (value === "true" || value === true);
+                localStorage.setItem(key, cb.checked ? "true" : "false");
+                return;
+            }
+
+            // Textarea?
+            const ta = document.getElementById(key);
+            if (ta && ta.tagName === "TEXTAREA") {
+                ta.value = value || "";
+                localStorage.setItem(key, ta.value);
+                if (key !== "global_noticeboard") {
+                    updateNoteButtonBadge(key, ta.value);
+                    const boxId = "note_box_" + key.replace("note_", "");
+                    const box = document.getElementById(boxId);
+                    if (box && ta.value.trim().length > 0) {
+                        box.classList.remove("hidden");
+                    }
+                }
+                return;
+            }
+        }
+
+        async function syncToCloud(key, value) {
+            // 1. Immediately store in localStorage
+            localStorage.setItem(key, value);
+
+            // 2. Push to Supabase Cloud
+            if (!supabaseClient) return;
+
+            setSyncStatus("در حال ذخیره در ابر...", "syncing");
+            try {
+                const { error } = await supabaseClient
+                    .from("planner_items")
+                    .upsert({ key: key, value: String(value), updated_at: new Date().toISOString() });
+
+                if (error) {
+                    console.error("Cloud save error:", error);
+                    setSyncStatus("خطای دسترسی دیتابیس", "error");
+                } else {
+                    setSyncStatus("همگام با سرور ابری 🟢", "live");
+                }
+            } catch (e) {
+                console.error("Cloud push failed:", e);
+                setSyncStatus("خطا در ارتباط", "error");
+            }
+        }
+
         function saveCheck(el) {
-            localStorage.setItem(el.id, el.checked ? 'true' : 'false');
+            syncToCloud(el.id, el.checked ? 'true' : 'false');
             updateProgress();
         }
 
@@ -837,13 +932,23 @@
             }
         }
 
+        let debounceTimers = {};
         function saveNote(el) {
-            localStorage.setItem(el.id, el.value);
             updateNoteButtonBadge(el.id, el.value);
+            localStorage.setItem(el.id, el.value);
+
+            clearTimeout(debounceTimers[el.id]);
+            debounceTimers[el.id] = setTimeout(() => {
+                syncToCloud(el.id, el.value);
+            }, 600);
         }
 
         function saveGlobalNote(el) {
-            localStorage.setItem('global_noticeboard_val', el.value);
+            localStorage.setItem(el.id, el.value);
+            clearTimeout(debounceTimers[el.id]);
+            debounceTimers[el.id] = setTimeout(() => {
+                syncToCloud(el.id, el.value);
+            }, 600);
         }
 
         function updateNoteButtonBadge(textareaId, value) {
@@ -860,46 +965,93 @@
             }
         }
 
-        function loadAll() {
-            // Load Checkboxes
+        function loadLocalStorage() {
             document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
                 const val = localStorage.getItem(cb.id);
                 if (val === 'true') cb.checked = true;
             });
             updateProgress();
 
-            // Load Individual Notes
             document.querySelectorAll('textarea').forEach(ta => {
-                if (ta.id === 'global_noticeboard') {
-                    const gVal = localStorage.getItem('global_noticeboard_val');
-                    if (gVal) ta.value = gVal;
-                } else {
-                    const val = localStorage.getItem(ta.id);
-                    if (val) {
-                        ta.value = val;
+                const val = localStorage.getItem(ta.id);
+                if (val) {
+                    ta.value = val;
+                    if (ta.id !== 'global_noticeboard') {
                         updateNoteButtonBadge(ta.id, val);
-                        // If there is a note, keep it visible or easily accessible
                         const boxId = 'note_box_' + ta.id.replace('note_', '');
                         const box = document.getElementById(boxId);
-                        if (box && val.trim().length > 0) {
-                            box.classList.remove('hidden');
-                        }
+                        if (box && val.trim().length > 0) box.classList.remove('hidden');
                     }
                 }
             });
         }
 
-        function resetChecks() {
-            if (confirm('آیا از ریست کردن تیک‌ها و یادداشت‌های این ماه مطمئن هستید؟')) {
+        async function initCloudSync() {
+            setSyncStatus("در حال اتصال به سرور ابری...", "syncing");
+            loadLocalStorage();
+
+            if (!supabaseClient) {
+                setSyncStatus("آفلاین (حافظه مرورگر)", "idle");
+                return;
+            }
+
+            try {
+                // Initial fetch of all cloud items
+                const { data, error } = await supabaseClient
+                    .from("planner_items")
+                    .select("*");
+
+                if (error) {
+                    console.error("Cloud fetch error:", error);
+                    setSyncStatus("نیاز به اجرای کد SQL در سوپابیس", "error");
+                    return;
+                }
+
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        applyItemState(item.key, item.value);
+                    });
+                    updateProgress();
+                }
+
+                setSyncStatus("متصل به سرور ابری 🟢", "live");
+
+                // Setup Realtime WebSocket Listener
+                supabaseClient
+                    .channel("realtime:planner_items")
+                    .on("postgres_changes", { event: "*", schema: "public", table: "planner_items" }, payload => {
+                        console.log("Realtime event received:", payload);
+                        if (payload.new && payload.new.key) {
+                            applyItemState(payload.new.key, payload.new.value);
+                            updateProgress();
+                            setSyncStatus("تغییرات زنده همگام شد ⚡", "live");
+                            setTimeout(() => setSyncStatus("متصل به سرور ابری 🟢", "live"), 2000);
+                        }
+                    })
+                    .subscribe();
+
+            } catch (err) {
+                console.error("Cloud init failed:", err);
+                setSyncStatus("خطا در شبکه", "error");
+            }
+        }
+
+        async function resetChecks() {
+            if (confirm('آیا از ریست کردن تمام تیک‌ها و یادداشت‌های این ماه در سرور مطمئن هستید؟')) {
                 localStorage.clear();
                 document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
                 document.querySelectorAll('textarea').forEach(ta => ta.value = '');
                 document.querySelectorAll('.note-container').forEach(nc => nc.classList.add('hidden'));
                 updateProgress();
+
+                if (supabaseClient) {
+                    await supabaseClient.from('planner_items').delete().neq('key', '');
+                    setSyncStatus('دیتابیس ابری ریست شد', 'live');
+                }
             }
         }
 
-        window.onload = loadAll;
+        window.onload = initCloudSync;
     </script>
 </body>
 </html>
