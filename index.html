@@ -60,6 +60,22 @@
         </div>
     </header>
 
+    <!-- Tab Navigation Bar -->
+    <nav class="flex items-center gap-2 mb-5 no-print bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm w-fit">
+        <button onclick="switchTab('calendar')" id="tab-btn-calendar" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-700 text-white shadow-sm flex items-center gap-1.5">
+            <span>📅</span>
+            <span>تقویم تولید و چک‌لیست آذرماه</span>
+        </button>
+        <button onclick="switchTab('playbook')" id="tab-btn-playbook" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+            <span>🎬</span>
+            <span>کارگاه سناریو و استاندارد رشد (Playbook)</span>
+            <span class="bg-amber-100 text-amber-800 text-[10px] px-1.5 py-0.5 rounded-md font-extrabold">جدید</span>
+        </button>
+    </nav>
+
+    <!-- TAB 1: CALENDAR PANEL -->
+    <div id="panel-calendar">
+
     <!-- Progress Overview -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
         <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
@@ -813,6 +829,181 @@
         </section>
 
     </div>
+    </div> <!-- END TAB 1: CALENDAR PANEL -->
+
+    <!-- TAB 2: PLAYBOOK & OKR STANDARDS PANEL -->
+    <div id="panel-playbook" class="hidden space-y-5">
+        <!-- Playbook Intro Banner -->
+        <section class="bg-gradient-to-l from-emerald-50 via-white to-amber-50 border border-emerald-200 rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-lg mb-2">
+                        🎯 اتاق فرمان و استاندارد تولید محتوا
+                    </span>
+                    <h2 class="text-lg md:text-xl font-black text-slate-900">کارگاه سناریو، الگوبرداری و انتظارات رشد (شیدنت‌شاپ)</h2>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                        امیرحسین عزیز، تمام فرمول‌های تاییدشده، سناریوهای دقیق ثانیه‌به‌ثانیه، کپشن‌های آماده کپی و شاخص‌های انتظار (KPI) هر ریلز اینجا قرار می‌گیرد تا بدون نیاز به هماهنگی مجدد در واتساپ، دقیقاً طبق استاندارد تولید و منتشر کنی.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 Golden Rules -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 shadow-sm">
+            <h3 class="text-sm font-black text-slate-900 mb-3 flex items-center gap-2">
+                <span>🛡️</span> ۴ خط قرمز ثابت در تمام ریلزهای جدید (الزامات الگوریتم ۲۰۲۵/۲۰۲۶)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="p-3 bg-rose-50/50 border border-rose-200/80 rounded-xl">
+                    <div class="text-xs font-extrabold text-rose-800 mb-1">۱. قانون ۳ ثانیه اول (محصول واقعی)</div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">از ثانیه ۱ باید رول توری بازشده، تست کشش یا نصب واقعی در دست و تصویر باشد. ضبط پشت میز دفتر بدون محصول ممنوع است.</p>
+                </div>
+                <div class="p-3 bg-amber-50/50 border border-amber-200/80 rounded-xl">
+                    <div class="text-xs font-extrabold text-amber-800 mb-1">۲. پاک‌سازی سیگنال (بدون حباب و شوخی)</div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">عدم ریپست با حباب روی متن ویدیو + ممنوعیت کامنت شوخی و ایموجی از طرف دوستان و پیج‌های داخلی در ۲۴ ساعت اول انتشار.</p>
+                </div>
+                <div class="p-3 bg-emerald-50/50 border border-emerald-200/80 rounded-xl">
+                    <div class="text-xs font-extrabold text-emerald-800 mb-1">۳. دعوت به اقدام تک‌کلمه‌ای (CTA)</div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">در انتهای ویدیو و کپشن یک کلمه کلیدی دقیق (مثل «پانچ») برای دریافت قیمت بخواه تا مخاطب به دایرکت و خرید هدایت شود.</p>
+                </div>
+                <div class="p-3 bg-sky-50/50 border border-sky-200/80 rounded-xl">
+                    <div class="text-xs font-extrabold text-sky-800 mb-1">۴. ساعت طلایی انتشار</div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">انتشار دقیقاً در بازه <strong>۸:۳۰ تا ۹:۰۰ صبح</strong> (اوج حضور فالوورها) یا <strong>۸:۳۰ تا ۹:۰۰ شب</strong>. بازه ۳ تا ۶ بعدازظهر منتشر نشود.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REEL #1 BLUEPRINT -->
+        <section class="bg-white border-2 border-emerald-500/30 rounded-2xl p-4 md:p-6 shadow-sm space-y-5">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-4 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">الگوی ریلز شماره ۱ • هفته دوم آذر</span>
+                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">پیج: shadenetshop</span>
+                    </div>
+                    <h3 class="text-base md:text-lg font-black text-slate-900">«سایبان پارکینگ و حیاط با توری پانچ‌دار آماده (نصب ۱۰ دقیقه‌ای بدون آهنگر)»</h3>
+                </div>
+                <div class="text-xs font-bold text-slate-500 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    ⏱️ زمان کل ویدیو: ۲۸ تا ۳۵ ثانیه
+                </div>
+            </div>
+
+            <!-- Shoot Setup & Shot-by-Shot -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700">
+                        <span class="font-extrabold text-slate-900">📍 لوکیشن و وسایل مورد نیاز:</span>
+                        فضای باز کارخانه یا محوطه کنار یک خودروی واقعی زیر آفتاب + رول توری ۸۰٪ پانچ‌دار (سبز یا مشکی) + پک گیره و سیم بکسل.
+                    </div>
+
+                    <h4 class="text-xs font-black text-slate-800 pt-1">🎬 سناریوی دقیق ثانیه‌به‌ثانیه:</h4>
+                    <div class="space-y-2.5">
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold text-emerald-700">ثانیه ۰ تا ۳ • قلاب بصری و کلامی (Hook)</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-relaxed mb-1"><strong>تصویر:</strong> کنار خودرو ایستاده‌ای؛ رول توری پانچ‌دار ۸۰٪ را با یک حرکت سریع جلوی دوربین باز می‌کنی و می‌کشی. <strong>تیتر بالای صفحه:</strong> «سایبان ماشین و حیاط در ۱۰ دقیقه! 🚗☀️»</p>
+                            <p class="text-[11px] text-slate-800 bg-emerald-50/70 p-2 rounded-lg font-medium">🎙️ «نمی‌خواد چند میلیون بدی به آهنگر و سازه بزنی؛ با همین یک توری پانچ‌دار، خودت تو ۱۰ دقیقه برای ماشین و حیاطت سایبان می‌زنی!»</p>
+                        </div>
+
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <div class="text-xs font-extrabold text-emerald-700 mb-1">ثانیه ۳ تا ۱۵ • اثبات عینی محصول (Show, Don't Tell)</div>
+                            <ul class="text-[11px] text-slate-600 space-y-1 list-disc list-inside leading-relaxed">
+                                <li><strong>پلان ۱ (۴ ثانیه):</strong> نمای کلوزآپ از پانچ‌های فلزی و دوردوزی تقویت‌شده؛ با دو دست محکم لبه پانچ را بکش تا استحکام دوخت دیده شود.</li>
+                                <li><strong>پلان ۲ (۴ ثانیه):</strong> نشان دادن گیره و سیم بکسل در دست و رد کردن سریع سیم از داخل پانچ.</li>
+                                <li><strong>پلان ۳ (۴ ثانیه):</strong> نمای باز از سایه خنک و یکدست توری ۸۰٪ روی ماشین یا گوشه حیاط.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <div class="text-xs font-extrabold text-emerald-700 mb-1">ثانیه ۱۵ تا ۲۴ • تمایز تولیدکننده در ۲ جمله</div>
+                            <p class="text-[11px] text-slate-800 bg-slate-50 p-2 rounded-lg font-medium leading-relaxed">🎙️ «این توری بافت راشل کارخانه اکسیرساز شماله؛ مواد ضد UV داره، زیر آفتاب پودر نمی‌شه و ۵ سال ضمانت واقعی داره. آب بارون و باد هم ازش رد می‌شه و شکم نمی‌ده.»</p>
+                        </div>
+
+                        <div class="p-3 rounded-xl border border-amber-200 bg-amber-50/40">
+                            <div class="text-xs font-extrabold text-amber-800 mb-1">ثانیه ۲۴ تا ۳۰ • دعوت به اقدام تک‌کلمه‌ای (CTA)</div>
+                            <p class="text-[11px] text-slate-800 font-medium leading-relaxed">🎙️ «اگر ابعاد پارکینگ یا حیاطت رو می‌دونی، یا لیست قیمت ابعاد آماده و پک نصب رو می‌خوای، فقط کلمه <strong>«پانچ»</strong> رو کامنت کن؛ همون لحظه قیمت مستقیم کارخانه برات دایرکت می‌شه.»</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Ready Caption + KPI Targets -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Ready Caption -->
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-black text-slate-900">📝 کپشن آماده کپی (سئو و CTA)</h4>
+                            <button onclick="copyCaption('caption_reel_1', this)" class="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-[11px] font-bold transition flex items-center gap-1">
+                                📋 کپی کپشن
+                            </button>
+                        </div>
+                        <pre id="caption_reel_1" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed bg-white p-3 rounded-lg border border-slate-200 select-all">سایبان پارکینگ، حیاط و بالکن بدون دردسر جوشکاری! 🚗🌿
+
+✅ تراکم ۸۰٪ و ۹۵٪ واقعی (بافت راشل کارخانه اکسیرساز شمال)
+✅ دارای مواد آنتی‌UV و ۵ سال ضمانت عدم پوسیدگی
+✅ دوردوزی و پانچ‌شده آماده نصب (همراه با گیره و سیم بکسل)
+🚚 ارسال روزانه به سراسر ایران از کارخانه
+
+👇 برای دریافت لیست قیمت ابعاد مختلف، فقط کلمه «پانچ» رو کامنت کن.</pre>
+                    </div>
+
+                    <!-- KPI Targets Table -->
+                    <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30">
+                        <h4 class="text-xs font-black text-slate-900 mb-1">📊 جدول انتظارات و KPI هدف (۷ روز اول انتشار)</h4>
+                        <p class="text-[11px] text-slate-500 mb-3">مبنای ارزیابی عملکرد ارگانیک این ریلز بر اساس وضعیت فعلی پیج (۲۲۰ فالوور):</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-[11px] text-right border-collapse">
+                                <thead>
+                                    <tr class="border-b border-emerald-200 text-slate-600">
+                                        <th class="py-1.5 font-bold">شاخص</th>
+                                        <th class="py-1.5 font-bold">حد مطلوب</th>
+                                        <th class="py-1.5 font-bold text-emerald-700">حد عالی</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-emerald-100 text-slate-700">
+                                    <tr>
+                                        <td class="py-2 font-semibold">بازدید (Views)</td>
+                                        <td class="py-2">۲,۵۰۰ – ۳,۵۰۰</td>
+                                        <td class="py-2 font-bold text-emerald-700">۴,۵۰۰+</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-semibold">لایک (Likes)</td>
+                                        <td class="py-2">۷۰ – ۱۰۰</td>
+                                        <td class="py-2 font-bold text-emerald-700">۱۲۰+</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-semibold">اشتراک‌گذاری (Shares)</td>
+                                        <td class="py-2">۴۰ – ۶۰</td>
+                                        <td class="py-2 font-bold text-emerald-700">۸۰+</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-semibold">ذخیره (Saves) ⭐</td>
+                                        <td class="py-2">۲۵ – ۴۰</td>
+                                        <td class="py-2 font-bold text-emerald-700">۵۰+</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-semibold">کامنت واقعی «پانچ» 🎯</td>
+                                        <td class="py-2">۱۵ – ۲۵ واقعی</td>
+                                        <td class="py-2 font-bold text-emerald-700">۳۵+ واقعی</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-semibold">جذب فالوور جدید</td>
+                                        <td class="py-2">۸ – ۱۵ نفر</td>
+                                        <td class="py-2 font-bold text-emerald-700">۲۰+ نفر</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Reels Note -->
+        <div class="p-4 bg-slate-100/80 border border-dashed border-slate-300 rounded-2xl text-center text-xs text-slate-500">
+            ⏳ <strong>الگوی ریلزهای شماره ۲ (تست آزمایشگاه/مقایسه UV) و شماره ۳ (پیاده‌روی انبار و ارسال باربری)</strong> پس از جمع‌بندی نهایی همینجا اضافه خواهند شد.
+        </div>
+    </div> <!-- END TAB 2: PLAYBOOK PANEL -->
 
     <!-- Script for Live Checkboxes, Notes & Supabase Realtime Sync -->
     <script>
@@ -1049,6 +1240,39 @@
                     setSyncStatus('دیتابیس ابری ریست شد', 'live');
                 }
             }
+        }
+
+        function switchTab(tab) {
+            const calPanel = document.getElementById('panel-calendar');
+            const playPanel = document.getElementById('panel-playbook');
+            const calBtn = document.getElementById('tab-btn-calendar');
+            const playBtn = document.getElementById('tab-btn-playbook');
+
+            if (tab === 'playbook') {
+                calPanel.classList.add('hidden');
+                playPanel.classList.remove('hidden');
+                playBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-700 text-white shadow-sm flex items-center gap-1.5";
+                calBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-1.5";
+            } else {
+                playPanel.classList.add('hidden');
+                calPanel.classList.remove('hidden');
+                calBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-700 text-white shadow-sm flex items-center gap-1.5";
+                playBtn.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-100 flex items-center gap-1.5";
+            }
+        }
+
+        function copyCaption(elementId, btn) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            navigator.clipboard.writeText(el.innerText).then(() => {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '✅ کپی شد!';
+                btn.classList.add('bg-emerald-600', 'text-white');
+                setTimeout(() => {
+                    btn.innerHTML = orig;
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                }, 2000);
+            });
         }
 
         window.onload = initCloudSync;
